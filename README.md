@@ -74,7 +74,7 @@ Source Code (.nova)
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/NovaLang.git
+git clone https://github.com/MalikUsmanAli-dev/NovaLang.git
 cd NovaLang
 pip install pytest          # only needed for running tests
 ```
