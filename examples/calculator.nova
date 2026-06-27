@@ -1,0 +1,46 @@
+// NovaLang Example — Calculator
+// Demonstrates: functions, arithmetic, string concatenation, conditionals
+
+fn add(a, b) {
+    return a + b;
+}
+
+fn subtract(a, b) {
+    return a - b;
+}
+
+fn multiply(a, b) {
+    return a * b;
+}
+
+fn divide(a, b) {
+    if b == 0 {
+        print("Error: division by zero!");
+        return null;
+    }
+    return a / b;
+}
+
+fn calculator(a, op, b) {
+    if op == "+" {
+        return add(a, b);
+    }
+    if op == "-" {
+        return subtract(a, b);
+    }
+    if op == "*" {
+        return multiply(a, b);
+    }
+    if op == "/" {
+        return divide(a, b);
+    }
+    print("Unknown operator: " + op);
+    return null;
+}
+
+print("=== NovaLang Calculator ===");
+print("10 + 5  = " + calculator(10, "+", 5));
+print("10 - 3  = " + calculator(10, "-", 3));
+print("6  * 7  = " + calculator(6, "*", 7));
+print("15 / 4  = " + calculator(15, "/", 4));
+print("9  / 0  = " + calculator(9, "/", 0));

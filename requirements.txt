@@ -1,0 +1,6 @@
+# NovaLang dependencies
+# The interpreter has no third-party runtime dependencies.
+# Install development tools with:
+#   pip install -r requirements.txt
+
+pytest>=7.0

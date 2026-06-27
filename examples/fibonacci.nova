@@ -1,0 +1,39 @@
+// NovaLang Example — Fibonacci
+// Demonstrates: recursion, while loops, conditionals
+
+// Recursive Fibonacci
+fn fib(n) {
+    if n <= 1 {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+
+// Iterative Fibonacci (faster for large n)
+fn fib_iter(n) {
+    if n <= 1 {
+        return n;
+    }
+    let a = 0;
+    let b = 1;
+    let i = 2;
+    while i <= n {
+        let c = a + b;
+        a = b;
+        b = c;
+        i = i + 1;
+    }
+    return b;
+}
+
+print("=== Fibonacci Sequence ===");
+print("Recursive:");
+let i = 0;
+while i <= 10 {
+    print("fib(" + i + ") = " + fib(i));
+    i = i + 1;
+}
+
+print("");
+print("Iterative fib(30) = " + fib_iter(30));
+print("Iterative fib(40) = " + fib_iter(40));

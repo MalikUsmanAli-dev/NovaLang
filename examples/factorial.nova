@@ -1,0 +1,29 @@
+// NovaLang Example — Factorial
+// Demonstrates: recursion, loops, comparison operators
+
+fn factorial(n) {
+    if n <= 1 {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+fn factorial_iter(n) {
+    let result = 1;
+    let i = 2;
+    while i <= n {
+        result = result * i;
+        i = i + 1;
+    }
+    return result;
+}
+
+print("=== Factorial ===");
+let n = 0;
+while n <= 12 {
+    print(n + "! = " + factorial(n));
+    n = n + 1;
+}
+
+print("");
+print("Iterative 15! = " + factorial_iter(15));

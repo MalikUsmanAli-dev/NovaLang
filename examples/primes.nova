@@ -1,0 +1,49 @@
+// NovaLang Example — Prime Number Generator
+// Demonstrates: nested logic, while loops, modulo operator, booleans
+
+fn is_prime(n) {
+    if n < 2 {
+        return false;
+    }
+    if n == 2 {
+        return true;
+    }
+    if n % 2 == 0 {
+        return false;
+    }
+    let i = 3;
+    while i * i <= n {
+        if n % i == 0 {
+            return false;
+        }
+        i = i + 2;
+    }
+    return true;
+}
+
+fn count_primes_up_to(limit) {
+    let count = 0;
+    let n = 2;
+    while n <= limit {
+        if is_prime(n) {
+            count = count + 1;
+        }
+        n = n + 1;
+    }
+    return count;
+}
+
+print("=== Prime Numbers ===");
+print("Primes up to 50:");
+
+let n = 2;
+while n <= 50 {
+    if is_prime(n) {
+        print(n);
+    }
+    n = n + 1;
+}
+
+print("");
+print("Count of primes up to 100: " + count_primes_up_to(100));
+print("Count of primes up to 1000: " + count_primes_up_to(1000));

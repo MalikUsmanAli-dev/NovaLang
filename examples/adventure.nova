@@ -1,0 +1,94 @@
+// NovaLang Example — Mini Text Adventure
+// Demonstrates: functions, conditionals, string operations, game logic
+
+fn show_banner() {
+    print("╔══════════════════════════════════╗");
+    print("║   THE DUNGEON OF NOVALANG v1.0   ║");
+    print("╚══════════════════════════════════╝");
+    print("");
+}
+
+fn room_entrance(hero) {
+    print("You are " + hero + ", a brave adventurer.");
+    print("You stand at the entrance of a dark dungeon.");
+    print("Torchlight flickers on ancient stone walls.");
+    print("");
+}
+
+fn room_chest(has_key) {
+    print("You enter a dusty chamber.");
+    print("A heavy iron chest sits in the corner.");
+    if has_key {
+        print("You use your key to open the chest...");
+        print("Inside: 500 gold coins and a magic sword!");
+        return true;
+    } else {
+        print("The chest is locked. You need a key.");
+        return false;
+    }
+}
+
+fn room_guardian(strength) {
+    print("A stone guardian blocks your path!");
+    print("Your strength: " + strength);
+    if strength >= 10 {
+        print("You defeat the guardian with a mighty blow!");
+        print("The guardian drops... a mysterious key.");
+        return true;
+    } else {
+        print("The guardian is too powerful. You retreat.");
+        return false;
+    }
+}
+
+fn calculate_score(gold, sword, guardian_defeated) {
+    let score = 0;
+    score = score + gold;
+    if sword {
+        score = score + 200;
+    }
+    if guardian_defeated {
+        score = score + 150;
+    }
+    return score;
+}
+
+// ── Run the adventure ──
+
+show_banner();
+
+let hero_name = "Usman";
+let hero_strength = 15;
+
+room_entrance(hero_name);
+
+print("--- Room 1: The Guardian's Hall ---");
+let defeated = room_guardian(hero_strength);
+print("");
+
+print("--- Room 2: The Treasure Chamber ---");
+let treasure_found = room_chest(defeated);
+print("");
+
+let gold = 0;
+if treasure_found {
+    gold = 500;
+}
+
+let final_score = calculate_score(gold, treasure_found, defeated);
+
+print("=== ADVENTURE COMPLETE ===");
+print("Hero:     " + hero_name);
+print("Gold:     " + gold);
+print("Sword:    " + treasure_found);
+print("Score:    " + final_score);
+
+if final_score >= 800 {
+    print("Rank: LEGENDARY ADVENTURER!");
+} else {
+    if final_score >= 500 {
+        print("Rank: SKILLED WARRIOR");
+    } else {
+        print("Rank: APPRENTICE");
+    }
+}
