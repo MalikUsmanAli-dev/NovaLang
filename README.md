@@ -246,9 +246,7 @@ See [docs/architecture.md](docs/architecture.md) and [docs/contributing.md](docs
 
 ## Author
 
-**Usman** — Computer Science student, Air University Aerospace & Aviation Campus, Kamra, Pakistan.
-
-Built as a Final Year Project companion demonstrating compiler engineering fundamentals.
+**Malik Usman Ali** 
 
 ---
 
